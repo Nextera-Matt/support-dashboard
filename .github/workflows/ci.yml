@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        l1: [with-apcu]
+        include:
+          - php: '8.3'
+            l1: without-apcu
+    name: PHP ${{ matrix.php }} (${{ matrix.l1 }})
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, curl, pcntl, posix, ${{ matrix.l1 == 'with-apcu' && 'apcu' || ':apcu' }}
+          ini-values: apc.enable_cli=1
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer analyse
+      - run: composer test
