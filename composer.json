@@ -1,0 +1,36 @@
+{
+    "name": "nextera-matt/support-dashboard",
+    "description": "Support ticket dashboard demo: several ticket platforms in one role-scoped view, with a two-tier cache.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "ext-session": "*"
+    },
+    "require-dev": {
+        "ext-curl": "*",
+        "ext-pcntl": "*",
+        "ext-posix": "*",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0"
+    },
+    "suggest": {
+        "ext-apcu": "Enables the in-memory L1 cache. Without it the dashboard uses the file cache only."
+    },
+    "autoload": {
+        "psr-4": { "NexteraMatt\\SupportDashboard\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "NexteraMatt\\SupportDashboard\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse",
+        "test": "phpunit"
+    },
+    "config": {
+        "platform": { "php": "8.3.0" },
+        "sort-packages": true
+    }
+}
